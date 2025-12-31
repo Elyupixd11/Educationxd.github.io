@@ -1,10 +1,78 @@
 <!DOCTYPE html>
-<html>
+<html lang="es">
 <head>
-    <title>Mi Página Gratis</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Frogies Arcade Clone - Juegos Unblocked</title>
+    <style>
+        body { background: #111; color: #0f0; font-family: Arial, sans-serif; margin: 0; padding: 0; text-align: center; }
+        header { background: #000; padding: 20px; }
+        h1 { color: #0f0; text-shadow: 0 0 10px #0f0; }
+        #search-bar { margin: 20px; }
+        input[type="text"] { width: 60%; padding: 10px; font-size: 18px; border: 2px solid #0f0; background: #222; color: #0f0; }
+        button { padding: 10px 20px; background: #0f0; color: #000; border: none; font-size: 18px; cursor: pointer; }
+        .section { margin: 40px; }
+        .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 20px; padding: 20px; }
+        .card { background: #222; border: 2px solid #0f0; padding: 10px; border-radius: 10px; }
+        .card iframe { width: 100%; height: 300px; border: none; }
+        a { color: #0f0; text-decoration: none; }
+        footer { margin: 50px; color: #666; }
+    </style>
 </head>
 <body>
-    <h1>¡Hola! Esta es mi web en github.io</h1>
-    <p>Bienvenido a mi sitio gratuito.</p>
+    <header>
+        <h1>🐸 Frogies Arcade Clone 🐸</h1>
+        <p>Juegos Unblocked - Proxy - Apps - Cloud Gaming</p>
+    </header>
+
+    <div id="search-bar">
+        <input type="text" id="proxy-url" placeholder="Busca o ingresa URL (ej: youtube.com)">
+        <button onclick="loadProxy()">Ir / Buscar</button>
+    </div>
+
+    <div id="proxy-frame" style="display:none; margin:20px;">
+        <iframe id="proxy-iframe" width="100%" height="600px"></iframe>
+    </div>
+
+    <div class="section">
+        <h2>Juegos Populares</h2>
+        <div class="grid">
+            <div class="card"><a href="#" onclick="loadGame('https://now.gg/play/roblox')">Roblox (now.gg)</a><iframe src="https://html5.gamedistribution.com/example"></iframe></div>
+            <div class="card"><a href="#" onclick="loadGame('https://eaglercraft.com')">Eaglercraft (Minecraft)</a></div>
+            <div class="card">Tetris</div>
+            <div class="card">1v1 LOL</div>
+            <div class="card">Retro Bowl</div>
+            <div class="card">Slope</div>
+        </div>
+    </div>
+
+    <div class="section">
+        <h2>Apps & Cloud</h2>
+        <div class="grid">
+            <div class="card"><a href="#" onclick="loadProxy('https://youtube.com')">YouTube</a></div>
+            <div class="card"><a href="#" onclick="loadProxy('https://discord.com')">Discord</a></div>
+            <div class="card"><a href="#" onclick="loadProxy('https://now.gg')">now.gg Cloud</a></div>
+            <div class="card">Aptoide</div>
+        </div>
+    </div>
+
+    <footer>
+        <p>Inspirado en Frogies Arcade | Hecho para diversión en escuela 🚀</p>
+        <p>Proxy powered by public services</p>
+    </footer>
+
+    <script>
+        function loadProxy(url) {
+            if (!url) url = document.getElementById('proxy-url').value;
+            if (!url.startsWith('http')) url = 'https://' + url;
+            // Usa un proxy público estable (puedes cambiar por tu custom)
+            const proxy = 'https://proxy.example.com/' + url; // Reemplaza por un Ultraviolet o Rammerhead real
+            document.getElementById('proxy-iframe').src = proxy;
+            document.getElementById('proxy-frame').style.display = 'block';
+        }
+        function loadGame(url) {
+            loadProxy(url);
+        }
+    </script>
 </body>
 </html>
